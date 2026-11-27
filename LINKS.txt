@@ -6,4 +6,4 @@ https://web-sigma-weld-66.vercel.app/attestation/poster_and_cards.html — Ко�
 https://websummit.com — Офіційний сайт реальної конференції Web Summit 2027 (Лісабон, Португалія)
 https://web-sigma-weld-66.vercel.app/attestation/conference_travel_portal.html — Концепція компанії, стартовий бюджет ($68,750), реєстрація/інвойс Web Summit 2027 та організація поїздки (Travel Department)
 https://web-sigma-weld-66.vercel.app/attestation/client_and_proposal_portal.html — Зустріч із клієнтом, два follow-up листи, Proposal ($34,960), Architecture Description та план розробки на 4 спринти з діаграмою Ганта
-https://github.com/arhip14 — GitHub-профіль розробника та репозиторій проєкту
+https://github.com/arhip14/vektorgrid-ecosystem — GitHub-профіль розробника та репозиторій проєкту
