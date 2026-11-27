@@ -15,7 +15,7 @@ export default function InsightsPage() {
   const [articles, setArticles] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch("http://localhost:4000/api/v1/public/articles")
+    fetch((process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000") + "/api/v1/public/articles")
       .then((r) => r.json())
       .then((j) => setArticles(j.data || []))
       .catch(() => {});

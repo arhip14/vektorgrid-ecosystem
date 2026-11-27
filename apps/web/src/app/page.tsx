@@ -183,7 +183,7 @@ export default function HomePage() {
             <Link href="/careers" className="hover:text-white">{t.nav.careers}</Link>
             <Link href="/insights" className="hover:text-white">{t.nav.insights}</Link>
             <Link href="/request-project" className="hover:text-white">{t.footer.request}</Link>
-            <a href="http://localhost:4000/api/v1/public/openapi" target="_blank" rel="noreferrer" className="hover:text-white font-mono">OpenAPI</a>
+            <a href={`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/api/v1/public/openapi`} target="_blank" rel="noreferrer" className="hover:text-white font-mono">OpenAPI</a>
           </div>
         </div>
       </footer>

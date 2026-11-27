@@ -22,7 +22,7 @@ export default function RequestProjectPage() {
     const formEl = e.currentTarget;
     const form = new FormData(formEl);
     try {
-      const res = await fetch("http://localhost:4000/api/v1/leads", {
+      const res = await fetch((process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000") + "/api/v1/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

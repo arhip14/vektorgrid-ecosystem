@@ -64,7 +64,7 @@ export default function ClientDashboardPage() {
 
   async function refreshAll() {
     const endpoints = ["analytics/summary", "leads", "projects", "tasks", "bugs", "invoices", "time-entries", "hr/employees", "hr/vacancies", "documents", "knowledge", "messages"];
-    const responses = await Promise.all(endpoints.map((ep) => fetch(`http://localhost:4000/api/v1/${ep}`, { credentials: "include" })));
+    const responses = await Promise.all(endpoints.map((ep) => fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/api/v1/${ep}`, { credentials: "include" })));
     const jsons = await Promise.all(responses.map((r) => (r.ok ? r.json() : { data: null })));
     setAnalytics(jsons[0].data);
     setLeads(jsons[1].data || []);
@@ -82,7 +82,7 @@ export default function ClientDashboardPage() {
 
   useEffect(() => {
     async function load() {
-      const meRes = await fetch("http://localhost:4000/api/v1/auth/me", { credentials: "include" });
+      const meRes = await fetch((process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000") + "/api/v1/auth/me", { credentials: "include" });
       if (!meRes.ok) {
         router.replace("/login");
         return;
@@ -100,12 +100,12 @@ export default function ClientDashboardPage() {
       setSearchResults(null);
       return;
     }
-    const res = await fetch(`http://localhost:4000/api/v1/search?q=${encodeURIComponent(q)}`, { credentials: "include" });
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/api/v1/search?q=${encodeURIComponent(q)}`, { credentials: "include" });
     if (res.ok) setSearchResults((await res.json()).data);
   }
 
   async function apiPost(endpoint: string, body: unknown, formEl?: HTMLFormElement) {
-    const res = await fetch(`http://localhost:4000/api/v1/${endpoint}`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/api/v1/${endpoint}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -119,7 +119,7 @@ export default function ClientDashboardPage() {
   }
 
   async function patchStatus(endpoint: string, status: string) {
-    await fetch(`http://localhost:4000/api/v1/${endpoint}/status`, {
+    await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/api/v1/${endpoint}/status`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -129,12 +129,12 @@ export default function ClientDashboardPage() {
   }
 
   async function deleteItem(endpoint: string) {
-    await fetch(`http://localhost:4000/api/v1/${endpoint}`, { method: "DELETE", credentials: "include" });
+    await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/api/v1/${endpoint}`, { method: "DELETE", credentials: "include" });
     await refreshAll();
   }
 
   async function handleLogout() {
-    await fetch("http://localhost:4000/api/v1/auth/logout", { method: "POST", credentials: "include" });
+    await fetch((process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000") + "/api/v1/auth/logout", { method: "POST", credentials: "include" });
     router.replace("/login");
   }
 

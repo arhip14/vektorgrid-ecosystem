@@ -15,7 +15,7 @@ export default function CareersPage() {
   const [vacancies, setVacancies] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch("http://localhost:4000/api/v1/public/vacancies")
+    fetch((process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000") + "/api/v1/public/vacancies")
       .then((r) => r.json())
       .then((j) => setVacancies(j.data || []))
       .catch(() => {});
