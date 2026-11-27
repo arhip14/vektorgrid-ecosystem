@@ -1,89 +1,65 @@
-'use client';
+"use client";
 
-import { useState, FormEvent } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { LanguageSwitcher, useLanguage } from "../../components/language-provider";
+
+const LOGIN_TEXT = {
+  en: { title: "Sign In to Workspace", subtitle: "Secured with Argon2id and HttpOnly session cookies.", email: "Work Email", pass: "Password", btn: "Sign In", loading: "Signing in...", noAcc: "Don't have an account?", reg: "Create Account" },
+  uk: { title: "Вхід у робочий простір", subtitle: "Захищено Argon2id та HttpOnly сесійними cookies.", email: "Робочий Email", pass: "Пароль", btn: "Увійти", loading: "Вхід...", noAcc: "Немає акаунту?", reg: "Створити акаунт" },
+} as const;
 
 export default function LoginPage() {
+  const { lang } = useLanguage();
+  const t = LOGIN_TEXT[lang];
   const router = useRouter();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setError("");
     setLoading(true);
-
+    const form = new FormData(e.currentTarget);
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-      if (apiUrl) {
-        const res = await fetch(`${apiUrl}/api/v1/auth/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ email, password }),
-        });
-        if (!res.ok) throw new Error('API error');
-      } else {
-        throw new Error('Demo mode');
-      }
-    } catch {
-      localStorage.setItem(
-        'vektorgrid_user',
-        JSON.stringify({ email, role: 'CLIENT' })
-      );
+      const res = await fetch("http://localhost:4000/api/v1/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ email: String(form.get("email") || ""), password: String(form.get("password") || "") }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.detail || json.message || "Invalid credentials");
+      router.push("/client/dashboard");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Network error");
     } finally {
       setLoading(false);
-      router.push('/client/dashboard');
     }
   }
 
   return (
-    <main className="min-h-screen bg-[#08090B] text-[#F5F5F7] flex items-center justify-center px-6 py-12">
-      <div className="w-full max-w-md rounded-xl border border-[#26282E] bg-[#101114] p-8">
-        <div className="mb-6 flex items-center justify-between">
-          <Link href="/" className="text-sm font-mono text-[#3B82F6] hover:underline">
-            ← VEKTORGRID
-          </Link>
-          <span className="text-xs font-mono text-[#A1A1AA]">CLIENT ACCESS</span>
+    <main className="min-h-screen bg-[#08090B] text-[#F5F5F7] flex items-center justify-center px-6">
+      <div className="w-full max-w-md space-y-6 bg-[#101114] border border-[#26282E] p-8 rounded-lg">
+        <div className="flex justify-between items-center">
+          <Link href="/" className="text-xs font-mono text-[#2563EB] hover:underline">← VEKTORGRID</Link>
+          <LanguageSwitcher />
         </div>
-
-        <h1 className="text-2xl font-semibold mb-1">Вхід у кабінет</h1>
-        <p className="text-xs text-[#A1A1AA] mb-6">
-          Доступ до статусу спринтів, документів та інвойсів.
-        </p>
-
+        <div>
+          <h1 className="text-2xl font-semibold">{t.title}</h1>
+          <p className="text-xs text-[#A1A1AA] mt-1">{t.subtitle}</p>
+        </div>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            required
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Email"
-            className="w-full rounded-lg border border-[#26282E] bg-[#08090B] px-3.5 py-2.5 text-sm text-[#F5F5F7] focus:border-[#3B82F6] focus:outline-none"
-          />
-          <input
-            required
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Пароль"
-            className="w-full rounded-lg border border-[#26282E] bg-[#08090B] px-3.5 py-2.5 text-sm text-[#F5F5F7] focus:border-[#3B82F6] focus:outline-none"
-          />
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-lg bg-[#2563EB] py-2.5 text-sm font-medium text-white hover:bg-[#1D4ED8] disabled:opacity-60"
-          >
-            {loading ? 'Вхід...' : 'Увійти'}
+          <input name="email" type="email" required placeholder={t.email} className="w-full bg-[#17191D] border border-[#26282E] rounded px-3 py-2 text-sm" />
+          <input name="password" type="password" required placeholder={t.pass} className="w-full bg-[#17191D] border border-[#26282E] rounded px-3 py-2 text-sm" />
+          <button type="submit" disabled={loading} className="w-full py-2.5 rounded-md bg-[#2563EB] hover:bg-[#3B82F6] disabled:opacity-50 text-white text-sm font-medium">
+            {loading ? t.loading : t.btn}
           </button>
+          {error && <p className="text-xs text-[#EF4444]">{error}</p>}
         </form>
-
-        <p className="mt-6 text-center text-xs text-[#A1A1AA]">
-          Немає акаунту?{' '}
-          <Link href="/register" className="text-[#3B82F6] hover:underline">
-            Створити акаунт
-          </Link>
+        <p className="text-xs text-[#A1A1AA] text-center">
+          {t.noAcc} <Link href="/register" className="text-[#3B82F6] hover:underline">{t.reg}</Link>
         </p>
       </div>
     </main>
