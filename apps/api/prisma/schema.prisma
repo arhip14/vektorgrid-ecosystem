@@ -1,0 +1,448 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserStatus {
+  ACTIVE
+  PENDING_VERIFICATION
+  LOCKED
+  DEACTIVATED
+}
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  DISCOVERY
+  PROPOSAL_SENT
+  NEGOTIATION
+  CONTRACT_SIGNED
+  PROJECT_CREATED
+  COMPLETED
+  LOST
+  REJECTED
+  ON_HOLD
+}
+enum ProjectStatus {
+  PLANNING
+  ACTIVE
+  ON_HOLD
+  COMPLETED
+  CANCELLED
+}
+enum TaskStatus {
+  BACKLOG
+  TODO
+  IN_PROGRESS
+  IN_REVIEW
+  TESTING
+  BLOCKED
+  DONE
+  CANCELLED
+}
+enum Priority {
+  P0_IMMEDIATE
+  P1_HIGH
+  P2_MEDIUM
+  P3_LOW
+}
+enum BugSeverity {
+  BLOCKER
+  CRITICAL
+  MAJOR
+  MINOR
+  TRIVIAL
+}
+enum BugStatus {
+  NEW
+  ASSIGNED
+  IN_PROGRESS
+  FIXED
+  READY_FOR_RETEST
+  VERIFIED
+  CLOSED
+  REOPENED
+  DUPLICATE
+  REJECTED
+  DEFERRED
+  CANNOT_REPRODUCE
+}
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  SENT
+  PARTIALLY_PAID
+  PAID
+  OVERDUE
+  CANCELLED
+}
+enum ContentStatus {
+  DRAFT
+  IN_REVIEW
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+model User {
+  id                  String      @id @default(cuid())
+  email               String      @unique
+  passwordHash        String?
+  firstName           String
+  lastName            String
+  status              UserStatus  @default(PENDING_VERIFICATION)
+  emailVerifiedAt     DateTime?
+  mfaEnabled          Boolean     @default(false)
+  failedLoginAttempts Int         @default(0)
+  lockedUntil         DateTime?
+  preferredLocale     String      @default("en")
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+  deletedAt           DateTime?
+
+  roles               UserRole[]
+  sessions            Session[]
+  refreshTokens       RefreshToken[]
+  employee            Employee?
+  clientProfile       Client?
+  auditLogs           AuditLog[]
+  assignedTasks       Task[]      @relation("TaskAssignee")
+  reportedTasks       Task[]      @relation("TaskReporter")
+  reportedBugs        BugReport[] @relation("BugReporter")
+  assignedBugs        BugReport[] @relation("BugAssignee")
+  timeEntries         TimeEntry[]
+  notifications       Notification[]
+}
+
+model Role {
+  id          String           @id @default(cuid())
+  code        String           @unique
+  name        String
+  isSystem    Boolean          @default(false)
+  users       UserRole[]
+  permissions RolePermission[]
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  code        String           @unique
+  module      String
+  roles       RolePermission[]
+}
+
+model UserRole {
+  userId String
+  roleId String
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  @@id([userId, roleId])
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  @@id([roleId, permissionId])
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  userId    String
+  ipAddress String?
+  userAgent String?
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model RefreshToken {
+  id         String    @id @default(cuid())
+  userId     String
+  tokenHash  String    @unique
+  familyId   String
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  replacedBy String?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Department {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  code      String     @unique
+  employees Employee[]
+}
+
+model Employee {
+  id           String          @id @default(cuid())
+  userId       String          @unique
+  departmentId String
+  position     String
+  grade        String
+  hourlyCost   Decimal         @db.Decimal(10, 2)
+  hiredAt      DateTime
+  user         User            @relation(fields: [userId], references: [id])
+  department   Department      @relation(fields: [departmentId], references: [id])
+  memberships  ProjectMember[]
+}
+
+model Company {
+  id       String   @id @default(cuid())
+  name     String
+  industry String?
+  country  String?
+  clients  Client[]
+  leads    Lead[]
+  deals    Deal[]
+}
+
+model Client {
+  id        String    @id @default(cuid())
+  userId    String    @unique
+  companyId String
+  user      User      @relation(fields: [userId], references: [id])
+  company   Company   @relation(fields: [companyId], references: [id])
+  projects  Project[]
+  invoices  Invoice[]
+}
+
+model Lead {
+  id              String     @id @default(cuid())
+  companyId       String?
+  contactName     String
+  contactEmail    String
+  projectType     String
+  industry        String?
+  description     String     @db.Text
+  estimatedBudget Decimal?   @db.Decimal(14, 2)
+  status          LeadStatus @default(NEW)
+  score           Int        @default(0)
+  isDemo          Boolean    @default(false)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  company         Company?   @relation(fields: [companyId], references: [id])
+  deal            Deal?
+}
+
+model Deal {
+  id          String        @id @default(cuid())
+  leadId      String?       @unique
+  companyId   String
+  title       String
+  value       Decimal       @db.Decimal(14, 2)
+  currency    String        @default("USD")
+  probability Int           @default(25)
+  stage       LeadStatus    @default(QUALIFIED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  lead        Lead?         @relation(fields: [leadId], references: [id])
+  company     Company       @relation(fields: [companyId], references: [id])
+  history     DealHistory[]
+  project     Project?
+}
+
+model DealHistory {
+  id        String     @id @default(cuid())
+  dealId    String
+  fromStage LeadStatus
+  toStage   LeadStatus
+  changedBy String
+  createdAt DateTime   @default(now())
+  deal      Deal       @relation(fields: [dealId], references: [id], onDelete: Cascade)
+}
+
+model Project {
+  id        String          @id @default(cuid())
+  code      String          @unique
+  name      String
+  clientId  String
+  dealId    String?         @unique
+  status    ProjectStatus   @default(PLANNING)
+  budget    Decimal         @db.Decimal(14, 2)
+  currency  String          @default("USD")
+  isDemo    Boolean         @default(false)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  client    Client          @relation(fields: [clientId], references: [id])
+  deal      Deal?           @relation(fields: [dealId], references: [id])
+  members   ProjectMember[]
+  tasks     Task[]
+  bugs      BugReport[]
+  invoices  Invoice[]
+  documents Document[]
+}
+
+model ProjectMember {
+  projectId  String
+  employeeId String
+  role       String
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  @@id([projectId, employeeId])
+}
+
+model Task {
+  id              String      @id @default(cuid())
+  key             String      @unique
+  projectId       String
+  title           String
+  status          TaskStatus  @default(BACKLOG)
+  priority        Priority    @default(P2_MEDIUM)
+  assigneeId      String?
+  reporterId      String
+  isClientVisible Boolean     @default(true)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  project         Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assignee        User?       @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  reporter        User        @relation("TaskReporter", fields: [reporterId], references: [id])
+  timeEntries     TimeEntry[]
+}
+
+model TimeEntry {
+  id          String    @id @default(cuid())
+  userId      String
+  taskId      String
+  startedAt   DateTime
+  endedAt     DateTime?
+  durationMin Int?
+  billable    Boolean   @default(true)
+  user        User      @relation(fields: [userId], references: [id])
+  task        Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)
+}
+
+model BugReport {
+  id               String      @id @default(cuid())
+  code             String      @unique
+  projectId        String
+  module           String
+  summary          String
+  description      String      @db.Text
+  environment      String
+  buildVersion     String
+  stepsToReproduce String      @db.Text
+  actualResult     String      @db.Text
+  expectedResult   String      @db.Text
+  severity         BugSeverity
+  priority         Priority
+  status           BugStatus   @default(NEW)
+  reporterId       String
+  assigneeId       String?
+  isDemo           Boolean     @default(false)
+  createdAt        DateTime    @default(now())
+  project          Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  reporter         User        @relation("BugReporter", fields: [reporterId], references: [id])
+  assignee         User?       @relation("BugAssignee", fields: [assigneeId], references: [id])
+}
+
+model Invoice {
+  id          String        @id @default(cuid())
+  invoiceNo   String        @unique
+  clientId    String
+  projectId   String?
+  currency    String        @default("USD")
+  subtotal    Decimal       @db.Decimal(14, 2)
+  taxAmount   Decimal       @db.Decimal(14, 2) @default(0)
+  discount    Decimal       @db.Decimal(14, 2) @default(0)
+  totalAmount Decimal       @db.Decimal(14, 2)
+  paidAmount  Decimal       @db.Decimal(14, 2) @default(0)
+  status      InvoiceStatus @default(DRAFT)
+  dueDate     DateTime
+  createdAt   DateTime      @default(now())
+  client      Client        @relation(fields: [clientId], references: [id])
+  project     Project?      @relation(fields: [projectId], references: [id])
+  items       InvoiceItem[]
+  payments    Payment[]
+}
+
+model InvoiceItem {
+  id          String  @id @default(cuid())
+  invoiceId   String
+  description String
+  quantity    Decimal @db.Decimal(10, 2)
+  unitPrice   Decimal @db.Decimal(14, 2)
+  lineTotal   Decimal @db.Decimal(14, 2)
+  invoice     Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+}
+
+model Payment {
+  id          String   @id @default(cuid())
+  invoiceId   String
+  amount      Decimal  @db.Decimal(14, 2)
+  method      String
+  referenceNo String?  @unique
+  paidAt      DateTime @default(now())
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id])
+}
+
+model Document {
+  id              String   @id @default(cuid())
+  projectId       String?
+  title           String
+  objectKey       String   @unique
+  mimeType        String
+  sizeBytes       Int
+  isClientVisible Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  project         Project? @relation(fields: [projectId], references: [id])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  type      String
+  title     String
+  body      String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String
+  ipAddress  String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  actor      User?    @relation(fields: [actorId], references: [id])
+}
+
+model Vacancy {
+  id          String   @id @default(cuid())
+  title       String
+  department  String
+  location    String   @default("Remote / Kyiv")
+  salaryRange String?
+  status      String   @default("OPEN")
+  createdAt   DateTime @default(now())
+}
+
+model KnowledgeArticle {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  category  String   @default("Engineering")
+  content   String   @db.Text
+  status    String   @default("PUBLISHED")
+  author    String   @default("System Administrator")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Message {
+  id          String   @id @default(cuid())
+  channel     String   @default("general")
+  senderName  String
+  senderEmail String
+  body        String   @db.Text
+  createdAt   DateTime @default(now())
+}

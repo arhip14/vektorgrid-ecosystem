@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>VektorGrid Systems — Етапи 7–10: Клієнт, Proposal, Архітектура та 4 Спринти</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #08090B; color: #F5F5F7; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; padding: 40px 24px; line-height: 1.6; }
+    .container { max-width: 980px; margin: 0 auto; display: grid; gap: 28px; }
+    .header { border-bottom: 1px solid #26282E; padding-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-family: monospace; font-weight: 700; color: #3B82F6; letter-spacing: 1px; }
+    .card { background: #101114; border: 1px solid #26282E; border-radius: 10px; padding: 28px; }
+    h1 { font-size: 28px; margin-top: 8px; }
+    h2 { font-size: 20px; color: #F5F5F7; margin-bottom: 14px; border-left: 3px solid #2563EB; padding-left: 12px; }
+    h3 { font-size: 15px; color: #3B82F6; margin: 16px 0 8px; font-family: monospace; }
+    p, li { font-size: 14px; color: #A1A1AA; }
+    .box { background: #17191D; border: 1px solid #26282E; border-radius: 8px; padding: 16px; margin-top: 12px; font-size: 13px; color: #D4D4D8; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { border: 1px solid #26282E; padding: 10px 12px; text-align: left; }
+    th { background: #17191D; color: #F5F5F7; }
+    .gantt-bar { height: 14px; border-radius: 4px; background: #2563EB; }
+    a { color: #3B82F6; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="brand">VEKTORGRID SYSTEMS · CLIENT &amp; DELIVERY PORTAL</div>
+        <h1>Етапи 7–10: Переговори, Follow-up, Proposal, Архітектура та Спринти</h1>
+      </div>
+      <a href="https://web-sigma-weld-66.vercel.app">← На головну сайту</a>
+    </div>
+
+    <div class="card">
+      <h2>Етап 7. Сценарій зустрічі з клієнтом на стенді E-24</h2>
+      <p><strong>Потенційний клієнт (демо-кейс):</strong> Marcus Lindqvist, Head of Operations у логістично-енергетичній компанії <em>NordicGrid Logistics AB (Стокгольм)</em>.</p>
+      <div class="box">
+        <strong>Діалог на конференції:</strong><br/>
+        <strong>Arkhyp (CEO VektorGrid):</strong> Вітаю! Бачу, ви зацікавилися нашою архітектурою єдиних бізнес-платформ. З якими операційними викликами зараз стикається ваша команда?<br/>
+        <strong>Marcus (Клієнт):</strong> Ми керуємо мережею з 45 комерційних зарядних хабів. Зараз заявки корпоративних клієнтів ведуться в таблицях, інвойси виставляються вручну, і через округлення виникають розбіжності в звітності.<br/>
+        <strong>Arkhyp:</strong> Ми вирішуємо саме такі задачі: будуємо єдине ядро на NestJS та PostgreSQL із фінансовою математикою через Decimal, кабінетом B2B-клієнтів та автоматичним виставленням рахунків. Пропоную провести 30-хвилинний технічний дзвінок із нашим CTO наступного тижня та підготувати оцінку.<br/>
+        <strong>Marcus:</strong> Чудово, надішліть короткий підсумок на пошту — залучу нашого техліда.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Етап 8. Конвертація клієнта — два Follow-up листи</h2>
+      <div class="box">
+        <strong>Follow-up #1 (через 24 години після зустрічі):</strong><br/>
+        <em>Тема:</em> Great meeting at Web Summit 2027 — VektorGrid x NordicGrid<br/>
+        Дякую за розмову на стенді E-24! Як і домовлялися, фіксую ключові потреби: єдиний B2B-портал клієнтів, автоматизований білінг без похибок округлення та дашборд завантаження хабів. Пропоную провести Discovery Call у вівторок о 14:00 CET разом із нашим CTO.
+      </div>
+      <div class="box">
+        <strong>Follow-up #2 (після Discovery Call — направлення Proposal та погодження):</strong><br/>
+        <em>Тема:</em> Commercial Proposal &amp; Architecture v1.0 — B2B Energy Billing Platform<br/>
+        Надсилаємо фінальну комерційну пропозицію (4 спринти / 8 тижнів, бюджет $34,000) та опис архітектури системи. Після вашого підтвердження ми готові підписати SOW і стартувати Спринт 1 у понеділок.<br/>
+        <strong>Відповідь клієнта:</strong> <em>«Пропозицію та архітектуру погоджено фінансовим і технічним директорами. Готові підписувати договір і стартувати перший спринт».</em>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Етап 9. Комерційна пропозиція (Proposal) та Architecture Description</h2>
+      <h3>Оцінка вартості, залученість інженерів та модель оплати</h3>
+      <table>
+        <tr><th>Роль у проєкті</th><th>Залученість</th><th>Години (8 тижнів)</th><th>Ставка</th><th>Сума (USD)</th></tr>
+        <tr><td>CTO / Solution Architect</td><td>25% (Part-time)</td><td>80 год</td><td>$65/год</td><td>$5,200</td></tr>
+        <tr><td>Project Manager</td><td>30% (Part-time)</td><td>96 год</td><td>$45/год</td><td>$4,320</td></tr>
+        <tr><td>Senior Backend Engineer (NestJS/DB)</td><td>100% (Full-time)</td><td>320 год</td><td>$50/год</td><td>$16,000</td></tr>
+        <tr><td>Senior Frontend Engineer (Next.js)</td><td>50% (Part-time)</td><td>160 год</td><td>$45/год</td><td>$7,200</td></tr>
+        <tr><td>QA Automation Engineer</td><td>20% (Part-time)</td><td>64 год</td><td>$35/год</td><td>$2,240</td></tr>
+        <tr><td><strong>РАЗОМ ЗА ПРОЄКТ (8 тижнів)</strong></td><td><strong>5 спеціалістів</strong></td><td><strong>720 год</strong></td><td><strong>Fixed Milestone</strong></td><td><strong>$34,960</strong></td></tr>
+      </table>
+      <p style="margin-top:10px;"><strong>Модель оплати (Milestone-based):</strong> 30% передоплата при старті (після Спринту 0/1), 40% після здачі MVP ядра та білінгу (Спринт 2), 30% після фінального релізу та QA-приймання (Спринт 4).</p>
+      <h3>Architecture Description (AD-NG-001)</h3>
+      <p>Модульний моноліт на <strong>NestJS + TypeScript</strong>, реляційна база <strong>PostgreSQL 16</strong> (Prisma ORM, тип <code>Decimal(14,2)</code> для фінансових транзакцій), клієнтський та адміністративний кабінети на <strong>Next.js 15</strong>, автентифікація через <strong>Argon2id + HttpOnly Cookies</strong>, черга сповіщень та PDF-інвойсів через <strong>Redis + SMTP</strong>, деплой у <strong>Docker + GitHub Actions CI/CD</strong>.</p>
+    </div>
+
+    <div class="card">
+      <h2>Етап 10. План розробки: 4 спринти та Діаграма Ганта</h2>
+      <table>
+        <tr><th>Спринт / Період</th><th>Ключові завдання (Backlog)</th><th>Графік (Тижні 1–8)</th></tr>
+        <tr>
+          <td><strong>Sprint 1 (Тижні 1–2)</strong><br/>Foundation &amp; Auth</td>
+          <td>Налаштування репозиторію, Docker, схема PostgreSQL, реєстрація/вхід (Argon2id + RBAC), базовий UI-кіт.</td>
+          <td><div class="gantt-bar" style="width:25%;"></div></td>
+        </tr>
+        <tr>
+          <td><strong>Sprint 2 (Тижні 3–4)</strong><br/>Core Entities &amp; CRM</td>
+          <td>Управління корпоративними клієнтами, хабами, лідами та договорами; інтеграція REST API з фронтендом.</td>
+          <td><div class="gantt-bar" style="width:25%; margin-left:25%;"></div></td>
+        </tr>
+        <tr>
+          <td><strong>Sprint 3 (Тижні 5–6)</strong><br/>Decimal Billing &amp; Portal</td>
+          <td>Генерація інвойсів (Decimal + ПДВ), статуси оплат, клієнтський кабінет та email-сповіщення.</td>
+          <td><div class="gantt-bar" style="width:25%; margin-left:50%;"></div></td>
+        </tr>
+        <tr>
+          <td><strong>Sprint 4 (Тижні 7–8)</strong><br/>Analytics, QA &amp; Release</td>
+          <td>KPI-аналітика, E2E та unit-тести (Vitest/Playwright), аудит безпеки, CI/CD та передача в production.</td>
+          <td><div class="gantt-bar" style="width:25%; margin-left:75%; background:#22C55E;"></div></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

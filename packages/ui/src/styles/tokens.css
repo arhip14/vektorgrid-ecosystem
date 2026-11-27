@@ -1,0 +1,36 @@
+:root {
+  --bg-primary: #08090B;
+  --bg-secondary: #101114;
+  --bg-surface: #17191D;
+  --border-subtle: #26282E;
+  --border-strong: #363942;
+  --text-primary: #F5F5F7;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --accent-primary: #2563EB;
+  --accent-hover: #3B82F6;
+  --accent-foreground: #FFFFFF;
+  --status-success: #22C55E;
+  --status-warning: #F59E0B;
+  --status-error: #EF4444;
+  --font-sans: "Geist", "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Geist", sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", monospace;
+}
+
+[data-theme="light"] {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8F9FA;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #E4E4E7;
+  --text-primary: #09090B;
+  --text-secondary: #52525B;
+  --accent-primary: #1D4ED8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

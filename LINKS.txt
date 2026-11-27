@@ -1,0 +1,9 @@
+VektorGrid Systems — Посилання на матеріали Другої атестації (Arkhyp Kryvdiuk)
+
+https://web-sigma-weld-66.vercel.app — Публічний вебсайт компанії VektorGrid Systems (двомовний EN/UA, послуги, кар'єра, блог, форма заявки)
+https://web-sigma-weld-66.vercel.app/attestation/presentation.html — Презентація компанії VektorGrid Systems (8 слайдів у фірмовому стилі)
+https://web-sigma-weld-66.vercel.app/attestation/poster_and_cards.html — Конференційний постер для стенда E-24 та двосторонні візитки з QR-кодом
+https://websummit.com — Офіційний сайт реальної конференції Web Summit 2027 (Лісабон, Португалія)
+https://web-sigma-weld-66.vercel.app/attestation/conference_travel_portal.html — Концепція компанії, стартовий бюджет ($68,750), реєстрація/інвойс Web Summit 2027 та організація поїздки (Travel Department)
+https://web-sigma-weld-66.vercel.app/attestation/client_and_proposal_portal.html — Зустріч із клієнтом, два follow-up листи, Proposal ($34,960), Architecture Description та план розробки на 4 спринти з діаграмою Ганта
+https://github.com/arhip14 — GitHub-профіль розробника та репозиторій проєкту

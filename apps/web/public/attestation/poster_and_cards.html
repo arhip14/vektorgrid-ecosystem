@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>VektorGrid Systems — Poster & Business Cards</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #14161A; color: #F5F5F7; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; padding: 40px; }
+    h1.page-title { font-size: 20px; font-family: monospace; color: #A1A1AA; margin-bottom: 32px; text-align: center; }
+    .layout { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 440px 1fr; gap: 48px; align-items: start; }
+    .poster { background: #08090B; border: 1px solid #26282E; border-radius: 12px; padding: 40px 32px; min-height: 680px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
+    .p-brand { display: flex; align-items: center; gap: 10px; font-family: monospace; font-size: 14px; font-weight: 700; letter-spacing: 1.5px; }
+    .dot { width: 10px; height: 10px; background: #2563EB; border-radius: 2px; display: inline-block; }
+    .p-tag { margin-top: 28px; display: inline-block; font-family: monospace; font-size: 11px; color: #22C55E; border: 1px solid #26282E; background: #101114; padding: 5px 10px; border-radius: 99px; }
+    .p-title { font-size: 36px; line-height: 1.1; font-weight: 700; margin-top: 18px; letter-spacing: -0.5px; }
+    .p-sub { font-size: 14px; color: #A1A1AA; line-height: 1.55; margin-top: 14px; }
+    .p-list { margin-top: 24px; display: grid; gap: 10px; }
+    .p-item { background: #101114; border-left: 3px solid #2563EB; padding: 10px 14px; font-size: 13px; border-radius: 0 6px 6px 0; }
+    .p-footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid #26282E; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .qr { background: #FFFFFF; padding: 6px; border-radius: 6px; width: 88px; height: 88px; }
+    .cards-col { display: flex; flex-direction: column; gap: 28px; }
+    .label { font-family: monospace; font-size: 12px; color: #71717A; margin-bottom: 10px; text-transform: uppercase; }
+    .bcard { width: 420px; height: 240px; border-radius: 10px; border: 1px solid #26282E; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 16px 40px rgba(0,0,0,0.45); }
+    .bcard-front { background: #08090B; }
+    .bcard-back { background: #101114; align-items: center; justify-content: center; text-align: center; gap: 12px; border-top: 4px solid #2563EB; }
+    .bc-name { font-size: 22px; font-weight: 600; }
+    .bc-role { font-family: monospace; font-size: 12px; color: #3B82F6; margin-top: 4px; }
+    .bc-info { font-size: 12px; color: #A1A1AA; line-height: 1.7; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <h1 class="page-title">VEKTORGRID SYSTEMS — ADVERTISING MATERIALS (CONFERENCE POSTER & BUSINESS CARDS)</h1>
+  <div class="layout">
+    <div>
+      <div class="label">Conference Roll-Up Poster (Web Summit 2027)</div>
+      <div class="poster">
+        <div>
+          <div class="p-brand"><span class="dot"></span>VEKTORGRID SYSTEMS</div>
+          <div class="p-tag">BOOTH E-24 · WEB SUMMIT 2027</div>
+          <div class="p-title">One Core.<br/>Zero Fragmented Tools.</div>
+          <div class="p-sub">We engineer full-stack enterprise ecosystems, SaaS platforms, and audit-ready financial backends for European B2B companies.</div>
+          <div class="p-list">
+            <div class="p-item"><strong>Enterprise & ERP:</strong> NestJS · PostgreSQL · Prisma</div>
+            <div class="p-item"><strong>SaaS Platforms:</strong> Next.js 15 · TypeScript · SSR</div>
+            <div class="p-item"><strong>Security & QA:</strong> Argon2id · OWASP · Vitest</div>
+          </div>
+        </div>
+        <div class="p-footer">
+          <div style="font-size: 12px; color: #A1A1AA; line-height: 1.5;">
+            <strong style="color:#F5F5F7; display:block;">Scan for Live Demo</strong>
+            web-sigma-weld-66.vercel.app<br/>
+            contact@vektorgrid.systems
+          </div>
+          <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://web-sigma-weld-66.vercel.app" alt="QR Code" />
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-col">
+      <div>
+        <div class="label">Business Card — Front (Лицьова сторона)</div>
+        <div class="bcard bcard-front">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="p-brand" style="font-size:12px;"><span class="dot"></span>VEKTORGRID</div>
+            <span style="font-family:monospace; font-size:10px; color:#71717A;">KYIV / EU</span>
+          </div>
+          <div>
+            <div class="bc-name">Arkhyp Kryvdiuk</div>
+            <div class="bc-role">CEO & Founder · VektorGrid Systems</div>
+          </div>
+          <div class="bc-info">
+            E: arkhyp@vektorgrid.systems<br/>
+            W: web-sigma-weld-66.vercel.app<br/>
+            T: +380 (67) 000-20-27
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="label">Business Card — Back (Зворотна сторона)</div>
+        <div class="bcard bcard-back">
+          <div class="p-brand" style="font-size:16px;"><span class="dot"></span>VEKTORGRID SYSTEMS</div>
+          <div style="font-size:12px; color:#A1A1AA; max-width:280px; line-height:1.5;">Unified Engineering. Auditable Scale.<br/>Enterprise Software · SaaS · Cloud & QA</div>
+          <img class="qr" style="width:72px; height:72px; margin-top:4px;" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https://web-sigma-weld-66.vercel.app" alt="QR" />
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
