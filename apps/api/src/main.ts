@@ -6,7 +6,14 @@ import { ProblemDetailsFilter } from "./common/filters/problem-details.filter";
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix("api/v1");
-  app.enableCors({ origin: "http://localhost:3000", credentials: true });
+  app.enableCors({
+    origin: [
+      "http://localhost:3000",
+      "https://vektorgrid-ecosystem.vercel.app",
+      ...(process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",") : []),
+    ],
+    credentials: true,
+  });
   app.useGlobalFilters(new ProblemDetailsFilter());
 
   const port = process.env.PORT || 4000;
